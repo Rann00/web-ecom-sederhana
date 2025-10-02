@@ -1,0 +1,27 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  <!-- isi produk -->
+  <!DOCTYPE html>
+  <html>
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+    <h1>Checkout</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Nama:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Alamat:</label><br>
+        <textarea name="address" required></textarea><br><br>
+
+        <button type="submit">Selesaikan Pembelian</button>
+    </form>
+
+    <a href="{% url 'cart' %}">← Kembali ke Keranjang</a>
+</body>
+</html>
+
+        {% endblock %}

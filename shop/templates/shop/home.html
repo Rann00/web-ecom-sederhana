@@ -1,0 +1,32 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  <!-- isi produk -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ request.site.name }} - Home</title>
+</head>
+<body>
+    <h1>Daftar Produk</h1>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Cari produk..." />
+        <button type="submit">Cari</button>
+    </form>
+
+    <ul>
+        {% for product in products %}
+        <li>
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }} - Rp {{ product.price }}
+            </a>
+        </li>
+        {% empty %}
+        <li>Tidak ada produk ditemukan.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'cart' %}">Lihat Keranjang</a>
+</body>
+</html>
+{% endblock %}

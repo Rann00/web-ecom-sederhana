@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Detail Pesanan</h2>
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Nama:</strong> {{ order.full_name }}</p>
+    <p><strong>Alamat:</strong> {{ order.address }}</p>
+    <p><strong>Telepon:</strong> {{ order.phone }}</p>
+    <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Tanggal Pesan:</strong> {{ order.created_at }}</p>
+
+    <hr>
+
+    <h3>Item Pesanan:</h3>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Produk</th>
+            <th>Jumlah</th>
+            <th>Harga Satuan</th>
+            <th>Subtotal</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>Rp {{ item.price|floatformat:2 }}</td>
+            <td>Rp {{ item.price|floatformat:2|add:item.quantity|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h4 style="margin-top: 20px;">
+        Total: Rp 
+        {{ items|map:"price"|sum }}
+    </h4>
+
+    <a href="{% url 'home' %}">← Kembali ke Beranda</a>
+</div>
+{% endblock %}

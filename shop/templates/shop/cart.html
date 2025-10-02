@@ -1,0 +1,37 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  <!-- isi produk -->
+  <!DOCTYPE html>
+  <html>
+<head>
+    <title>Keranjang Belanja</title>
+</head>
+<body>
+    <h1>Keranjang Belanja</h1>
+
+    {% if cart_items %}
+    <ul>
+        {% for item in cart_items %}
+        <li>
+            {{ item.product.name }} - {{ item.quantity }} x Rp {{ item.product.price }}
+            = Rp {{ item.get_total_price }}
+            <form method="post" action="{% url 'remove_from_cart' item.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Hapus</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <p>Total: Rp {{ total_price }}</p>
+    <a href="{% url 'checkout' %}">Checkout</a>
+
+    {% else %}
+    <p>Keranjang Anda kosong.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">← Kembali Belanja</a>
+</body>
+</html>
+
+    {% endblock %}

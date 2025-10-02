@@ -1,0 +1,21 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+  <h2>Produk dalam Kategori: {{ category.name }}</h2>
+
+  {% if products %}
+    <div class="product-list">
+      {% for product in products %}
+        <div class="product-item">
+          <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
+          <p>Harga: Rp {{ product.price }}</p>
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Tidak ada produk dalam kategori ini.</p>
+  {% endif %}
+{% endblock %}

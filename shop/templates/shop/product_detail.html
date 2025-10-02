@@ -1,0 +1,26 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  <!-- isi produk -->
+  <!DOCTYPE html>
+  <html>
+      <head>
+    <title>{{ product.name }} - Detail Produk</title>
+</head>
+<body>
+    <h1>{{ product.name }}</h1>
+    <p>Harga: Rp {{ product.price }}</p>
+    <p>{{ product.description }}</p>
+
+    <form method="post" action="{% url 'add_to_cart' product.id %}">
+        {% csrf_token %}
+        <label>Jumlah:</label>
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Tambah ke Keranjang</button>
+    </form>
+
+    <a href="{% url 'home' %}">← Kembali</a> |
+    <a href="{% url 'cart' %}">Lihat Keranjang</a>
+</body>
+</html>
+
+{% endblock %}
